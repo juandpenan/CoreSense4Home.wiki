@@ -51,14 +51,34 @@
 
 | Node Name          | Precondition | Effect |
 | --- | --- | --- |
-| MoveTo(entrance) | | Robot is at entrance |
-| IsDetected(person)| | Robot is at entrance |
-| MoveTo(entrance) | | Robot is at entrance |
-| IsDetected(person)| | Robot is at entrance |
-| LookAt(person) | Person was detected | Robot looking at host  |
-| PickObject | Person was detected | Robot looking at host  |
-| MoveTo(entrance) | Person was detected | Robot looking at host  |
-| FindEmptyPlace | Person was detected | Robot looking at host  |  
-| PlaceObject | Person was detected | Robot looking at host  |   
-| MoveTo | Person was detected | Robot looking at host  |     
-| IsDetected(person)| | Robot is at entrance |
+| MoveTo(kitchen) | | Robot is at kitchen |
+| IsDetected(table)| Robot is at kitchen | Table is detected |
+| MoveTo(table) | Table is detected | Robot is in front of the table |
+| IsDetected(bowl)| Robot is in front of the table | Bowl is detected |
+| LookAt(bowl) | Bowl is detected | Robot looking at bowl  |
+| PickObject(bowl) | Robot looking at bowl | Robot has the bowl  |
+| MoveTo(table_2) | Robot has the bowl | Robot is in front of the table_2  |
+| FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
+| PlaceObject(empty_place) | Empty place is found | Bowl is on the table  |   
+| MoveTo(table_1) | Bowl is on the table | Robot is at table_1  |
+| IsDetected(bowl)| Robot is in front of the table | Bowl is detected |
+| LookAt(bowl) | Bowl is detected | Robot looking at bowl  |
+| PickObject(bowl) | Robot looking at bowl | Robot has the bowl  |
+| MoveTo(table_2) | Robot has the bowl | Robot is in front of the table_2  |
+| FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
+| PlaceObject(empty_place) | Empty place is found | Bowl is on the table  |
+| MoveTo(table_1) | Bowl is on the table | Robot is at table_1  |
+| IsDetected(bowl)| Robot is in front of the table | Bowl is detected |
+| LookAt(bowl) | Bowl is detected | Robot looking at bowl  |
+| PickObject(bowl) | Robot looking at bowl | Robot has the bowl  |
+| MoveTo(table_2) | Robot has the bowl | Robot is in front of the table_2  |
+| FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
+| PlaceObject(empty_place) | Empty place is found | Bowl is on the table  |
+| MoveTo(table_1) | Bowl is on the table | Robot is at table_1  |
+| IsDetected(bowl)| Robot is in front of the table | Bowl is detected |
+| LookAt(bowl) | Bowl is detected | Robot looking at bowl  |
+| PickObject(bowl) | Robot looking at bowl | Robot has the bowl  |
+| MoveTo(table_2) | Robot has the bowl | Robot is in front of the table_2  |
+| FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
+| PlaceObject(empty_place) | Empty place is found | Bowl is on the table  |
+| MoveTo(table_1) | Bowl is on the table | Robot is at table_1  |
