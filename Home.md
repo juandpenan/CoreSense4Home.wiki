@@ -24,6 +24,47 @@
 | LookAt(gripper)| Person was noticed |  |
 | **Not** IsDetected(bag)| Person was noticed | Robot knows the person has the bag now|
 | Speak| Person has the bag | Person is noticed the robot is going back|
-| MoveTo| Bag was delivered | Robot is at the beginning of the test|
-                   
+| MoveTo(home)| Bag was delivered | Robot is at the beginning of the test|
+
+### Receptionist
+
+| Node Name          | Precondition | Effect |
+| --- | --- | --- |
+| MoveTo(entrance) | | Robot is at entrance |
+| Speak | Robot is at entrance | Guest is noticed, robot is ready to welcome them |
+| IsDetected(person) | Robot is at entrance & Guest noticed | First Guest is detected  |
+| StoreDetection | First Guest is detected | (Optional) Possible extra characteristics could be inferred later  |
+| LookTo(person) | Person was detected | Robot looking at person  |
+| AskForSomething(name) | Robot looking at person | 1st Guest name is known |
+| AskForSomething(favorite_drink) | Robot looking at person | 1st Guest favorite drink is known |
+| Speak | name and favorite drink are known| Guest is following the robot |
+| MoveTo(party) | Guest is following the robot | Robot and guest are at the party |
+| IsDetected(person) | Robot and guest are at the party | Host is detected  |
+| LookTo(person) | Person was detected | Robot looking at host  |
+| Speak | Robot looking at host | Guest is introduced to host |
+| IsSittable | Guest is introduced | A sittable spot is detected |
+| LookTo(sittable_frame) | A sittable spot is detected | Robot is looking at chair |
+| MoveArmTo(sittable_frame) | Robot is looking at chair | Robot is pointing at chair |
+| Speak | Robot is pointing to chair | Guest knows where to sit |
+
+### Serve Breakfast
+
+| Node Name          | Precondition | Effect |
+| --- | --- | --- |
+| MoveTo(entrance) | | Robot is at entrance |
+| Speak | Robot is at entrance | Guest is noticed, robot is ready to welcome them |
+| IsDetected(person) | Robot is at entrance & Guest noticed | First Guest is detected  |
+| StoreDetection | First Guest is detected | (Optional) Possible extra characteristics could be inferred later  |
+| LookTo(person) | Person was detected | Robot looking at person  |
+| AskForSomething(name) | Robot looking at person | 1st Guest name is known |
+| AskForSomething(favorite_drink) | Robot looking at person | 1st Guest favorite drink is known |
+| Speak | name and favorite drink are known| Guest is following the robot |
+| MoveTo(party) | Guest is following the robot | Robot and guest are at the party |
+| IsDetected(person) | Robot and guest are at the party | Host is detected  |
+| LookTo(person) | Person was detected | Robot looking at host  |
+| Speak | Robot looking at host | Guest is introduced to host |
+| IsSittable | Guest is introduced | A sittable spot is detected |
+| LookTo(sittable_frame) | A sittable spot is detected | Robot is looking at chair |
+| MoveArmTo(sittable_frame) | Robot is looking at chair | Robot is pointing at chair |
+| Speak | Robot is pointing to chair | Guest knows where to sit |          
 
