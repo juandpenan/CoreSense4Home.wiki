@@ -60,25 +60,27 @@
 | MoveTo(table_2) | Robot has the bowl | Robot is in front of the table_2  |
 | FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
 | PlaceObject(empty_place) | Empty place is found | Bowl is on the table  |   
-| MoveTo(table_1) | Bowl is on the table | Robot is at table_1  |
-| IsDetected(bowl)| Robot is in front of the table | Bowl is detected |
-| LookAt(bowl) | Bowl is detected | Robot looking at bowl  |
-| PickObject(bowl) | Robot looking at bowl | Robot has the bowl  |
-| MoveTo(table_2) | Robot has the bowl | Robot is in front of the table_2  |
+| MoveTo(table_1) | Bowl is on the table | Robot is in front of table_1  |
+| IsDetected(cereal)| Robot is in front of the table_1 | Cereal is detected |
+| LookAt(cereal) | Cereal is detected | Robot looking at Cereal  |
+| PickObject(cereal) | Robot looking at Cereal | Robot has the Cereal  |
+| MoveTo(table_2) | Robot has the Cereal | Robot is in front of the table_2  |
+| PourObject(bowl) | Robot is in front of the table_2 | Cereal is on bowl |
 | FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
-| PlaceObject(empty_place) | Empty place is found | Bowl is on the table  |
-| MoveTo(table_1) | Bowl is on the table | Robot is at table_1  |
-| IsDetected(bowl)| Robot is in front of the table | Bowl is detected |
-| LookAt(bowl) | Bowl is detected | Robot looking at bowl  |
-| PickObject(bowl) | Robot looking at bowl | Robot has the bowl  |
-| MoveTo(table_2) | Robot has the bowl | Robot is in front of the table_2  |
+| PlaceObject(empty_place) | Empty place is found | Cereal is on the table  |
+| MoveTo(table_1) | Cereal is on the table | Robot is in front of table_1  |
+| IsDetected(milk)| Robot is in front of the table | Milk is detected |
+| LookAt(milk) | Milk is detected | Robot looking at milk  |
+| PickObject(milk) | Robot looking at milk | Robot has the milk  |
+| MoveTo(table_2) | Robot has the milk | Robot is in front of the table_2  |
+| PourObject(bowl) | Robot is in front of the table_2 | milk is on bowl |
 | FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
-| PlaceObject(empty_place) | Empty place is found | Bowl is on the table  |
+| PlaceObject(empty_place) | Empty place is found | Milk is on the table  |
 | MoveTo(table_1) | Bowl is on the table | Robot is at table_1  |
-| IsDetected(bowl)| Robot is in front of the table | Bowl is detected |
-| LookAt(bowl) | Bowl is detected | Robot looking at bowl  |
-| PickObject(bowl) | Robot looking at bowl | Robot has the bowl  |
-| MoveTo(table_2) | Robot has the bowl | Robot is in front of the table_2  |
+| IsDetected(spoon)| Robot is in front of the table | Spoon is detected |
+| LookAt(spoon) | Spoon is detected | Robot looking at spoon  |
+| PickObject(spoon) | Robot looking at bowl | Robot has the spoon  |
+| MoveTo(table_2) | Robot has the spoon | Robot is in front of the table_2  |
 | FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
-| PlaceObject(empty_place) | Empty place is found | Bowl is on the table  |
-| MoveTo(table_1) | Bowl is on the table | Robot is at table_1  |
+| PlaceObject(empty_place) | Empty place is found | Spoon is on the table  |
+
