@@ -2,11 +2,13 @@
 | Node Name 2023 | Closest Node in 2024 |
 | --- | --- |
 | IsPointed | IsPointing |
+| LocateBag | IsPointing |
 | FollowPerson | Follow Subtree |
 | CheckFollow | Follow Subtree |
 | IsRobotInsideMap | n/a |
 | IsEmptyChair | IsSittable|
 | MoveArm | MoveArmTo|
+| Dialog | AskForSomething / DialogConfirmation|
 
 
 
@@ -19,21 +21,21 @@
 | IsDetected(person) | Person standing in front of the robot at the beginning of the test| Person detected |
 | IsDetected(2 bags) | Two bags at maximum must be in front of the robot| Bags detected |
 | IsPointing | Bags and a person detected | Correct bag position known  |
-| MoveTo(correct_bag) | Correct bag position known | Robot close to the correct bag  |
-| MoveArmToPredefined(gripper_front_camera) | Robot close to the correct bag | Robot ready to let the person hang the bag on the gripper  |
-| LookTo(person_1) | Person was detected & Robot near correct bag | Person will notice robot is attending to them  |
-| Speak | Robot near the correct bag | Person know that has to hang out the bag in the robot`s gripper  |
-| LookTo(gripper)  | Person know it has to hang the bag |   |
-| IsDetected(bag)  | Person know it has to hang the bag |  Robot knows the bag is on its gripper |
+| MoveTo(correct_bag) | Correct bag position known | Robot near the correct bag  |
+| MoveArmToPredefined(gripper_front_camera) | Robot near the correct bag | Robot waiting for the person to put the bag on its arm  |
+| LookTo(person_1) | Person was detected & Robot near correct bag | Robot looking to person |
+| Speak | Robot near the correct bag & Looking to the person | Person knows the robot is waiting  |
+| LookTo(gripper)  | Robot near the correct bag & Robot is waiting | Robot looking at gripper  |
+| IsDetected(bag)  | Person moved the bag to its gripper |  Robot knows the bag is on its gripper |
 | MoveArmToPredefined(home) | Robot knows the bag is on its gripper |  Bag is secured to prevent its fall |
-| Speak | Bag is secured |  Person know the robot is ready to follow him |
+| Speak | Bag is secured |  Robot is following the person |
 | FollowPerson (subtree)| Person is detected & Moving |  We have arrived to the destination |
-| MoveArmToPredefined(gripper_front_camera)| We have arrived to the destination |   |
-| LookAt(person)| Person was detected & We have arrived to the destination |  Person knows the robot is asking for attention |
-| Speak | Person was detected | Person is noticed that the robot is offering the bag|
-| LookAt(gripper)| Person was noticed |  |
-| **Not** IsDetected(bag)| Person was noticed | Robot knows the person has the bag now|
-| Speak| Person has the bag | Person is noticed the robot is going back|
+| MoveArmToPredefined(gripper_front_camera)| We have arrived to the destination | Robot is offering the bag   |
+| LookAt(person)| Person was detected & We have arrived to the destination | Robot is looking at the person |
+| Speak | Robot is looking at the person | Person knows it has to take its bag|
+| LookAt(gripper)| Person was noticed | Robot looking at gripper |
+| **Not** IsDetected(bag)| Robot looking at gripper | Person has the bag|
+| Speak| Person has the bag | Robot is going bag|
 | MoveTo(home)| Bag was delivered | Robot is at the beginning of the test|
 
 ### Receptionist
@@ -94,42 +96,7 @@
 | FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
 | PlaceObject(empty_place) | Empty place is found | Spoon is on the table  |
 
-### Serve Breakfast
 
-| Node Name          | Precondition | Effect |
-| --- | --- | --- |
-| MoveTo(kitchen) | | Robot is at kitchen |
-| IsDetected(table)| Robot is at kitchen | Table is detected |
-| MoveTo(table) | Table is detected | Robot is in front of the table |
-| IsDetected(bowl)| Robot is in front of the table | Bowl is detected |
-| LookAt(bowl) | Bowl is detected | Robot looking at bowl  |
-| PickObject(bowl) | Robot looking at bowl | Robot has the bowl  |
-| MoveTo(table_2) | Robot has the bowl | Robot is in front of the table_2  |
-| FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
-| PlaceObject(empty_place) | Empty place is found | Bowl is on the table  |   
-| MoveTo(table_1) | Bowl is on the table | Robot is in front of table_1  |
-| IsDetected(cereal)| Robot is in front of the table_1 | Cereal is detected |
-| LookAt(cereal) | Cereal is detected | Robot looking at Cereal  |
-| PickObject(cereal) | Robot looking at Cereal | Robot has the Cereal  |
-| MoveTo(table_2) | Robot has the Cereal | Robot is in front of the table_2  |
-| PourObject(bowl) | Robot is in front of the table_2 | Cereal is on bowl |
-| FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
-| PlaceObject(empty_place) | Empty place is found | Cereal is on the table  |
-| MoveTo(table_1) | Cereal is on the table | Robot is in front of table_1  |
-| IsDetected(milk)| Robot is in front of the table | Milk is detected |
-| LookAt(milk) | Milk is detected | Robot looking at milk  |
-| PickObject(milk) | Robot looking at milk | Robot has the milk  |
-| MoveTo(table_2) | Robot has the milk | Robot is in front of the table_2  |
-| PourObject(bowl) | Robot is in front of the table_2 | milk is on bowl |
-| FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
-| PlaceObject(empty_place) | Empty place is found | Milk is on the table  |
-| MoveTo(table_1) | Bowl is on the table | Robot is at table_1  |
-| IsDetected(spoon)| Robot is in front of the table | Spoon is detected |
-| LookAt(spoon) | Spoon is detected | Robot looking at spoon  |
-| PickObject(spoon) | Robot looking at bowl | Robot has the spoon  |
-| MoveTo(table_2) | Robot has the spoon | Robot is in front of the table_2  |
-| FindEmptyPlace(table_2) | Robot is in front of the table_2 | Empty place is found |  
-| PlaceObject(empty_place) | Empty place is found | Spoon is on the table  |
 
 ### Storing Groceries
 | Node Name          | Precondition | Effect |
